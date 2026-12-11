@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tinta: #0B0B0D;
+  --color-texto-secundario: #424245;
+  --color-gris-texto: #6E6E73;
+  --color-linea: #E8E8ED;
+  --color-suave: #F5F5F7;
+  --color-blanco: #FFFFFF;
+
+  --color-azul: #4F7BFF;
+  --color-morado: #9B3CF5;
+  --color-rosa: #FF2FA8;
+  --color-naranja: #FF8A3D;
+  --color-amarillo: #FFC928;
+  --color-naranja-oscuro: #E8650F;
+
+  --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-inter);
+    color: #0B0B0D;
+    background-color: #FFFFFF;
+  }
+
+  body {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  ::selection {
+    background-color: #FF2FA8;
+    color: #0B0B0D;
+  }
+
+  /* Accessible high-contrast keyboard focus specification */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #0B0B0D;
+  }
+}
+
+.brand-gradient {
+  background: linear-gradient(100deg, #4F7BFF 0%, #9B3CF5 30%, #FF2FA8 55%, #FF8A3D 80%, #FFC928 100%);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(100deg, #4F7BFF 0%, #9B3CF5 30%, #FF2FA8 55%, #FF8A3D 80%, #FFC928 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 8s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Infinite text ticker (GPU-composited) */
+@keyframes ticker {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 90s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.ticker-container:hover .animate-ticker {
+  animation-play-state: paused;
+}
+
+@media (max-width: 767px) {
+  .brand-gradient-text {
+    animation: none;
+    background-position: 0% 50%;
+    will-change: auto;
+  }
+
+  .mobile-offscreen-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 560px;
+  }
+}
+
+/* Text outline utilities with paint-order: stroke fill to eliminate internal overlapping letter seams */
+.text-outline-stroke-white-bg {
+  color: #FFFFFF;
+  -webkit-text-stroke: 4px #0B0B0D;
+  paint-order: stroke fill;
+}
+
+.text-outline-stroke-gray {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #6E6E73;
+  paint-order: stroke fill;
+}
+
+.text-outline-num-blue {
+  color: transparent;
+  -webkit-text-stroke: 3px #4F7BFF;
+  paint-order: stroke fill;
+}
+
+.text-outline-num-purple {
+  color: transparent;
+  -webkit-text-stroke: 3px #9B3CF5;
+  paint-order: stroke fill;
+}
+
+.text-outline-num-pink {
+  color: transparent;
+  -webkit-text-stroke: 3px #FF2FA8;
+  paint-order: stroke fill;
+}
+
+.text-outline-num-orange {
+  color: transparent;
+  -webkit-text-stroke: 3px #FF8A3D;
+  paint-order: stroke fill;
+}
+
+/* Reduced motion (A7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .brand-gradient-text {
+    animation: none !important;
+    background-position: 0% 50% !important;
+  }
+  .animate-ticker {
+    animation: none !important;
+    transform: none !important;
+  }
+}
