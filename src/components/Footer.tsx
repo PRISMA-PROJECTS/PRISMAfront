@@ -56,8 +56,8 @@ export function Footer({ onNavigate, className = '' }: FooterProps) {
               {[
                 { id: 'inicio', label: 'Inicio' },
                 { id: 'soluciones', label: 'Soluciones' },
-                { id: 'sip', label: 'SIP · Membresías' },
-                { id: 'portal', label: 'Portal SIP' },
+                { id: 'sip', label: 'SIA · Membresías' },
+                { id: 'portal', label: 'Portal SIA' },
                 { id: 'proyectos', label: 'Proyectos' },
                 { id: 'nosotros', label: 'Nosotros' },
                 { id: 'contacto', label: 'Contacto' },

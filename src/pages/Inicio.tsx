@@ -266,7 +266,7 @@ export function Inicio({ onNavigate }: InicioProps) {
                     Membresías
                   </span>
                   <span className="text-[15px] font-bold text-[#0B0B0D] group-hover:text-[#FF2FA8] transition-colors">
-                    Sistema Integral PRISMA (SIP)
+                    Sistema Integral del Asociado (SIA)
                   </span>
                 </div>
                 <span
@@ -502,13 +502,13 @@ export function Inicio({ onNavigate }: InicioProps) {
         </div>
       </section>
 
-      {/* 8. Sistema Integral PRISMA - SIP (Minimalista y limpio sobre blanco, con Plus en morado sólido) */}
+      {/* 8. Sistema Integral PRISMA - SIA (Minimalista y limpio sobre blanco, con Plus en morado sólido) */}
       <section className="mobile-offscreen-auto w-full bg-white py-[96px] md:py-[130px]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
           <div className="text-center max-w-[700px] mx-auto mb-14 md:mb-16">
             <Reveal>
               <span className="block text-[13px] uppercase font-semibold tracking-[0.16em] text-[#6E6E73] mb-4">
-                Programa de membresías · SIP
+                Programa de membresías · SIA
               </span>
               <h2 className="text-[40px] md:text-[76px] font-bold leading-[1] tracking-[-0.04em] text-[#0B0B0D] mb-5">
                 Sistema Integral{' '}
@@ -724,7 +724,7 @@ export function Inicio({ onNavigate }: InicioProps) {
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
               className="h-[46px] px-7 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-[#E8E8ED] text-[14px] font-semibold text-[#0B0B0D] cursor-pointer transition-colors"
             >
-              Explorar el SIP y comparativa →
+              Explorar el SIA y comparativa →
             </motion.button>
           </div>
         </div>

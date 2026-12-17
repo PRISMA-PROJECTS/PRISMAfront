@@ -13,7 +13,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { SIP_TIERS, type SipTier } from '../../lib/sip-catalog.ts';
+import { SIA_TIERS, type SipTier } from '../../lib/sip-catalog.ts';
 
 export interface EligibleBenefitOption {
   id: number;
@@ -146,7 +146,7 @@ export function ProjectRequestWizard({
   onSubmit,
 }: ProjectRequestWizardProps) {
   const shouldReduceMotion = useReducedMotion();
-  const tierMeta = SIP_TIERS[sipTier] ?? SIP_TIERS.plus;
+  const tierMeta = SIA_TIERS[sipTier] ?? SIA_TIERS.plus;
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedCategory, setSelectedCategory] = useState<string>(
@@ -154,7 +154,7 @@ export function ProjectRequestWizard({
   );
   const [title, setTitle] = useState('');
   const [benefitApplied, setBenefitApplied] = useState<string>(
-    eligibleBenefits[0]?.title ?? 'Tarifa preferencial de asociado SIP'
+    eligibleBenefits[0]?.title ?? 'Tarifa preferencial de asociado SIA'
   );
   const [horizonId, setHorizonId] = useState<string>(HORIZON_OPTIONS[0].id);
   const [summary, setSummary] = useState('');
@@ -212,12 +212,12 @@ export function ProjectRequestWizard({
 
     const enrichedSummary = summary.trim()
       ? `${summary.trim()} (Horizonte esperado: ${activeHorizon.label} · ${activeHorizon.detail})`
-      : `Solicitud iniciada desde Portal SIP (${activeHorizon.label} · ${activeHorizon.detail}).`;
+      : `Solicitud iniciada desde Portal SIA (${activeHorizon.label} · ${activeHorizon.detail}).`;
 
     await onSubmit({
       title: title.trim(),
       category: selectedCategory,
-      sipBenefitApplied: benefitApplied.trim() || 'Tarifa preferencial SIP',
+      sipBenefitApplied: benefitApplied.trim() || 'Tarifa preferencial SIA',
       summary: enrichedSummary,
       milestoneTitles: milestones,
     });
@@ -232,7 +232,7 @@ export function ProjectRequestWizard({
 
   return (
     <section
-      aria-label="Configurador interactivo de nuevo proyecto SIP"
+      aria-label="Configurador interactivo de nuevo proyecto SIA"
       className="rounded-[32px] bg-[#F5F5F7] border border-[#E8E8ED] p-6 md:p-8"
     >
       {/* Wizard Top Header & Stepper */}
@@ -242,7 +242,7 @@ export function ProjectRequestWizard({
             Configurador de iniciativa · {tierMeta.name}
           </span>
           <h2 className="text-[22px] md:text-[26px] font-bold tracking-tight text-[#0B0B0D]">
-            Diseña tu nuevo proyecto SIP
+            Diseña tu nuevo proyecto SIA
           </h2>
         </div>
 
@@ -431,7 +431,7 @@ export function ProjectRequestWizard({
                   </div>
                 </div>
 
-                {/* Real Eligible SIP Benefits Selector */}
+                {/* Real Eligible SIA Benefits Selector */}
                 <div>
                   <label className="block text-[12px] font-semibold text-[#6E6E73] mb-2">
                     Beneficio de tu {tierMeta.name} a aplicar
@@ -440,8 +440,8 @@ export function ProjectRequestWizard({
                     {[
                       {
                         id: 0,
-                        title: 'Tarifa preferencial de asociado SIP',
-                        category: 'Base SIP',
+                        title: 'Tarifa preferencial de asociado SIA',
+                        category: 'Base SIA',
                       },
                       ...eligibleBenefits.slice(0, 3),
                     ].map((opt) => {
@@ -638,7 +638,7 @@ export function ProjectRequestWizard({
                     className="h-11 px-7 rounded-full brand-gradient text-[#0B0B0D] text-[14px] font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   >
                     <Sparkles className="w-4 h-4" />
-                    {submitting ? 'Registrando...' : 'Lanzar solicitud SIP'}
+                    {submitting ? 'Registrando...' : 'Lanzar solicitud SIA'}
                   </button>
                 </div>
               </motion.div>
@@ -664,7 +664,7 @@ export function ProjectRequestWizard({
             </h3>
             <p className="text-[13px] leading-relaxed text-white/75">
               {summary.trim() ||
-                'Completa los pasos para estructurar el alcance, beneficio SIP y la ruta de entregables.'}
+                'Completa los pasos para estructurar el alcance, beneficio SIA y la ruta de entregables.'}
             </p>
           </div>
 

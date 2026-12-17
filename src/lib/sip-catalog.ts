@@ -20,10 +20,10 @@ export interface SipTierMeta {
   clauses: string[];
 }
 
-export const SIP_TIERS: Record<SipTier, SipTierMeta> = {
+export const SIA_TIERS: Record<SipTier, SipTierMeta> = {
   essential: {
     id: 'essential',
-    name: 'SIP Essential',
+    name: 'SIA Essential',
     tagline: 'Base estratégica y desarrollo optimizado',
     rhythmLabel: 'Orientación base · Inicio',
     summary:
@@ -35,12 +35,12 @@ export const SIP_TIERS: Record<SipTier, SipTierMeta> = {
     clauses: [
       'Acceso preferencial a módulos web, automatización base e integraciones puntuales bajo tarifa de asociado.',
       'Una sesión inicial de arquitectura y diagnóstico estratégico para definir prioridades técnicas.',
-      'Canal directo de soporte asíncrono y tablero SIP para trazabilidad de entregables e hitos.',
+      'Canal directo de soporte asíncrono y tablero SIA para trazabilidad de entregables e hitos.',
     ],
   },
   plus: {
     id: 'plus',
-    name: 'SIP Plus',
+    name: 'SIA Plus',
     tagline: 'Acompañamiento continuo y asesorías 1 a 1',
     rhythmLabel: 'Asesorías 1 a 1 · Periódicas',
     summary:
@@ -50,14 +50,14 @@ export const SIP_TIERS: Record<SipTier, SipTierMeta> = {
       'bg-gradient-to-br from-[#2B0C45] via-[#6B1FA6] to-[#C81E78] text-white',
     rank: 2,
     clauses: [
-      'Incluye todos los beneficios de SIP Essential más sesiones periódicas 1 a 1 de producto y arquitectura.',
+      'Incluye todos los beneficios de SIA Essential más sesiones periódicas 1 a 1 de producto y arquitectura.',
       'Prioridad media-alta en cola de desarrollo para aplicaciones, tableros y automatizaciones con IA.',
       'Auditoría trimestral de rendimiento, seguridad y oportunidades de optimización operativa.',
     ],
   },
   premium: {
     id: 'premium',
-    name: 'SIP Premium',
+    name: 'SIA Premium',
     tagline: 'Dirección técnica integral y escuadrón dedicado',
     rhythmLabel: 'Dirección continua · Integral',
     summary:
@@ -83,7 +83,7 @@ export interface SeedBenefitInput {
   sortOrder: number;
 }
 
-export const INITIAL_SIP_BENEFITS: SeedBenefitInput[] = [
+export const INITIAL_SIA_BENEFITS: SeedBenefitInput[] = [
   {
     code: 'diagnostico-arquitectura',
     title: 'Diagnóstico técnico y hoja de ruta',
@@ -98,7 +98,7 @@ export const INITIAL_SIP_BENEFITS: SeedBenefitInput[] = [
     code: 'tarifa-asociado-proyectos',
     title: 'Tarifa preferencial en nuevos desarrollos',
     description:
-      'Condiciones económicas exclusivas para asociados SIP al iniciar páginas web, software o flujos automatizados.',
+      'Condiciones económicas exclusivas para asociados SIA al iniciar páginas web, software o flujos automatizados.',
     category: 'Desarrollo',
     minTier: 'essential',
     highlightLabel: 'Exclusivo asociados',
@@ -167,7 +167,7 @@ export const INITIAL_SIP_BENEFITS: SeedBenefitInput[] = [
 ];
 
 export function isTierEligible(memberTier: SipTier, requiredTier: SipTier): boolean {
-  return SIP_TIERS[memberTier].rank >= SIP_TIERS[requiredTier].rank;
+  return SIA_TIERS[memberTier].rank >= SIA_TIERS[requiredTier].rank;
 }
 
 export function formatProjectStageLabel(stage: string): string {
@@ -194,7 +194,7 @@ export function generateContractTermsSnapshot(params: {
   sipTier: SipTier;
   isUpgrade?: boolean;
 }): string {
-  const tierMeta = SIP_TIERS[params.sipTier];
+  const tierMeta = SIA_TIERS[params.sipTier];
   const titular = params.companyName.trim()
     ? `${params.fullName} en representación de ${params.companyName}`
     : params.fullName;
@@ -206,7 +206,7 @@ export function generateContractTermsSnapshot(params: {
     : 'CONTRATO VIRTUAL DE VINCULACIÓN';
 
   return [
-    `${tipoContrato} AL SISTEMA INTEGRAL PRISMA (SIP)`,
+    `${tipoContrato} AL SISTEMA INTEGRAL PRISMA (SIA)`,
     `Folio oficial: ${params.folio}`,
     `Nivel contratado: ${tierMeta.name} (${tierMeta.rhythmLabel})`,
     '',
@@ -215,8 +215,8 @@ export function generateContractTermsSnapshot(params: {
     `SEGUNDA · ALCANCE DEL NIVEL ${tierMeta.name.toUpperCase()}:`,
     ...tierMeta.clauses.map((clause, index) => `  ${index + 1}. ${clause}`),
     '',
-    'TERCERA · PROPIEDAD INTELECTUAL Y CONFIDENCIALIDAD: Toda arquitectura, código fuente y activo diseñado específicamente para los proyectos contratados por EL ASOCIADO bajo el marco SIP contará con trazabilidad documental en el portal oficial y estricta reserva confidencial sobre datos de negocio.',
+    'TERCERA · PROPIEDAD INTELECTUAL Y CONFIDENCIALIDAD: Toda arquitectura, código fuente y activo diseñado específicamente para los proyectos contratados por EL ASOCIADO bajo el marco SIA contará con trazabilidad documental en el portal oficial y estricta reserva confidencial sobre datos de negocio.',
     '',
-    'CUARTA · ACTIVACIÓN VIRTUAL: La firma manuscrita digital registrada en pantalla habilita de forma inmediata la condición de ASOCIADO activo, desbloquea el panel de beneficios SIP correspondientes al nivel suscrito y permite la descarga del comprobante PDF oficial.',
+    'CUARTA · ACTIVACIÓN VIRTUAL: La firma manuscrita digital registrada en pantalla habilita de forma inmediata la condición de ASOCIADO activo, desbloquea el panel de beneficios SIA correspondientes al nivel suscrito y permite la descarga del comprobante PDF oficial.',
   ].join('\n');
 }

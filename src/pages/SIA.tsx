@@ -15,7 +15,7 @@ import { Reveal } from '../components/Reveal.tsx';
 import type { NavigateOptions } from '../App.tsx';
 import type { SipTierOption } from './Contacto.tsx';
 
-interface SIPProps {
+interface SIAProps {
   onNavigate: (page: string, options?: string | NavigateOptions) => void;
 }
 
@@ -73,7 +73,7 @@ interface ComparativaGrupo {
   filas: ComparativaFila[];
 }
 
-export function SIP({ onNavigate }: SIPProps) {
+export function SIA({ onNavigate }: SIAProps) {
   const shouldReduceMotion = useReducedMotion();
   const [selectedTier, setSelectedTier] = useState<TierKey>('plus');
   const [stepCycle, setStepCycle] = useState(0);
@@ -378,7 +378,7 @@ export function SIP({ onNavigate }: SIPProps) {
   const dudas = [
     {
       num: '01',
-      pregunta: '¿Cómo conecto el SIP con un nuevo proyecto?',
+      pregunta: '¿Cómo conecto el SIA con un nuevo proyecto?',
       respuesta:
         'Elige Essential, Plus o Premium y haz clic en Empezar. Irás directo a Contacto con tu nivel preseleccionado para aplicar los beneficios desde el inicio.',
       initialOpen: true,
@@ -408,15 +408,8 @@ export function SIP({ onNavigate }: SIPProps) {
 
   return (
     <div className="w-full bg-white text-[#0B0B0D]">
-      {/* 1. Hero — Punto de entrada y selector rápido de nivel (Fondo blanco, 64px arriba / 64px abajo) */}
       <section className="w-full bg-white pt-[64px] pb-[64px]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-          <Reveal>
-            <span className="inline-block text-[13px] uppercase font-semibold tracking-[0.16em] text-[#6E6E73] mb-6">
-              Sistema Integral PRISMA · SIP
-            </span>
-          </Reveal>
-
           <Reveal delay={0.08}>
             <h1 className="text-[52px] sm:text-[80px] lg:text-[112px] xl:text-[128px] font-bold leading-[0.95] tracking-[-0.045em] text-[#0B0B0D] max-w-6xl">
               Impulsa tu proyecto
@@ -491,7 +484,7 @@ export function SIP({ onNavigate }: SIPProps) {
             {/* Selector de nivel (Role Tablist) */}
             <div
               role="tablist"
-              aria-label="Seleccionar nivel SIP"
+              aria-label="Seleccionar nivel SIA"
               className="inline-flex flex-wrap gap-2.5 bg-white p-2 rounded-full border border-[#E8E8ED] self-start lg:self-end"
             >
               {niveles.map((nivel, idx) => {
@@ -1197,7 +1190,7 @@ export function SIP({ onNavigate }: SIPProps) {
           <div className="text-center max-w-[680px] mx-auto mb-14 md:mb-16">
             <Reveal>
               <span className="block text-[13px] uppercase font-semibold tracking-[0.16em] text-[#6E6E73] mb-4">
-                Planes de vinculación · SIP
+                Planes de vinculación · SIA
               </span>
               <h2 className="text-[40px] md:text-[76px] font-bold leading-[1] tracking-[-0.04em] text-[#0B0B0D] mb-5">
                 Escoge tu nivel<span className="text-[#FF2FA8]">.</span>
@@ -1329,7 +1322,7 @@ export function SIP({ onNavigate }: SIPProps) {
                         onClick={() =>
                           handleStartProject(
                             nivel.tierOption,
-                            'Solo membresía SIP'
+                            'Solo membresía SIA'
                           )
                         }
                         className="py-1 text-[13px] font-medium cursor-pointer transition-colors text-[#6E6E73] hover:text-[#0B0B0D]"
@@ -1394,7 +1387,7 @@ export function SIP({ onNavigate }: SIPProps) {
                     Alcance y beneficios
                   </span>
                   <p className="text-[22px] font-bold tracking-tight text-[#0B0B0D]">
-                    Matriz de capacidades SIP
+                    Matriz de capacidades SIA
                   </p>
                 </div>
 
@@ -1570,16 +1563,16 @@ export function SIP({ onNavigate }: SIPProps) {
         </div>
       </section>
 
-      {/* 5. Dudas sobre el SIP — Acordeón editorial limpio y directo sobre blanco */}
+      {/* 5. Dudas sobre el SIA — Acordeón editorial limpio y directo sobre blanco */}
       <section className="w-full bg-white py-[110px] md:py-[130px]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-16">
             <Reveal>
               <span className="block text-[13px] uppercase font-semibold tracking-[0.16em] text-[#6E6E73] mb-4">
-                Preguntas frecuentes · SIP
+                Preguntas frecuentes · SIA
               </span>
               <h2 className="text-[40px] md:text-[80px] font-bold leading-[1] tracking-[-0.04em] text-[#0B0B0D]">
-                Dudas sobre el SIP<span className="text-[#FF2FA8]">.</span>
+                Dudas sobre el SIA<span className="text-[#FF2FA8]">.</span>
               </h2>
             </Reveal>
 
@@ -1608,7 +1601,7 @@ export function SIP({ onNavigate }: SIPProps) {
       {/* 6. Franja final con degradado conectada a Empezar un proyecto */}
       <FranjaCTA
         layout="row"
-        title="¿Empezamos tu proyecto con el respaldo del SIP?"
+        title="¿Empezamos tu proyecto con el respaldo del SIA?"
         buttonText={`Empezar un proyecto (${activeData.nombre})`}
         onButtonClick={() => handleStartProject(activeData.tierOption)}
       />

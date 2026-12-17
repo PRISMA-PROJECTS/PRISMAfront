@@ -339,7 +339,7 @@ export function SignaturePad({
         <span>
           {strokeCount > 0
             ? 'Firma capturada en formato digital PNG'
-            : 'Requerido para activar tu membresía SIP'}
+            : 'Requerido para activar tu membresía SIA'}
         </span>
         {strokeCount > 0 && (
           <span className="font-mono tabular-nums">

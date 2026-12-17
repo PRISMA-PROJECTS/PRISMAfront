@@ -25,7 +25,7 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
-import { useAuth } from '../lib/auth-context.tsx';
+import { useAuth, type MemberProfile } from '../lib/auth-context.tsx';
 import { downloadVirtualContractPdf } from '../lib/contract-pdf.ts';
 import { SignaturePad } from '../components/SignaturePad.tsx';
 import { LoadingSpinner } from '../components/LoadingSpinner.tsx';
@@ -36,7 +36,7 @@ import { PortalFaqChatWidget } from '../components/portal/PortalFaqChatWidget.ts
 import { useToast } from '../components/ToastProvider.tsx';
 import {
   formatProjectStageLabel,
-  SIP_TIERS,
+  SIA_TIERS,
   type ProjectStage,
   type RedemptionStatus,
   type SipTier,
@@ -119,6 +119,106 @@ interface PortalProps {
   onNavigate: (page: string) => void;
 }
 
+// Sesión de prueba SOLO en desarrollo (import.meta.env.DEV). Datos ficticios;
+// no consulta la API ni Firebase. En build de producción queda inactiva.
+const DEV_PREVIEW_MEMBER: MemberProfile = {
+  id: 0,
+  uid: null,
+  email: 'prueba@prisma.local',
+  fullName: 'Asociado de Prueba',
+  companyName: 'Empresa Demo SAS',
+  documentId: '900.000.000-0',
+  phone: '+57 300 000 0000',
+  role: 'asociado',
+  sipTier: 'plus',
+};
+
+const DEV_PREVIEW_DASHBOARD: DashboardPayload = {
+  member: DEV_PREVIEW_MEMBER,
+  contracts: [
+    {
+      id: 1,
+      memberId: 0,
+      folio: 'SIA-2026-DEMO01',
+      sipTier: 'plus',
+      termsSnapshot:
+        'Contrato de prueba (datos ficticios) para visualización del portal.',
+      status: 'firmado',
+      signatureData: null,
+      signedByName: 'Asociado de Prueba',
+      signedAt: '2026-01-10T12:00:00.000Z',
+      createdAt: '2026-01-10T11:00:00.000Z',
+    },
+  ],
+  benefits: [
+    {
+      id: 1,
+      code: 'DEMO-1',
+      title: 'Asesoría 1 a 1 mensual',
+      description: 'Sesión técnica periódica (dato de prueba).',
+      category: 'Asesoría',
+      minTier: 'plus',
+      highlightLabel: 'Incluido',
+      eligible: true,
+      redemption: null,
+    },
+    {
+      id: 2,
+      code: 'DEMO-2',
+      title: 'Tarifa preferencial en software',
+      description: 'Descuento en proyectos activos (dato de prueba).',
+      category: 'Descuentos',
+      minTier: 'plus',
+      highlightLabel: 'Preferencial',
+      eligible: true,
+      redemption: {
+        id: 1,
+        status: 'solicitado',
+        requestNote: 'Solicitud de prueba',
+        requestedAt: '2026-02-01T10:00:00.000Z',
+      },
+    },
+    {
+      id: 3,
+      code: 'DEMO-3',
+      title: 'Dirección técnica continua',
+      description: 'Disponible en el nivel Premium (dato de prueba).',
+      category: 'Dirección',
+      minTier: 'premium',
+      highlightLabel: 'Premium',
+      eligible: false,
+      redemption: null,
+    },
+  ],
+  projects: [
+    {
+      id: 1,
+      title: 'Proyecto demo · Automatización',
+      category: 'Software a medida',
+      stage: 'construccion',
+      progress: 45,
+      sipBenefitApplied: 'Tarifa preferencial SIA',
+      summary: 'Proyecto ficticio para visualizar el seguimiento de hitos.',
+      updatedAt: '2026-02-05T10:00:00.000Z',
+      milestones: [
+        { id: 1, title: 'Diagnóstico', completed: true },
+        { id: 2, title: 'Diseño', completed: false },
+      ],
+    },
+    {
+      id: 2,
+      title: 'Proyecto demo · Sitio web',
+      category: 'Desarrollo web',
+      stage: 'descubrimiento',
+      progress: 10,
+      sipBenefitApplied: '',
+      summary: 'Segundo proyecto ficticio.',
+      updatedAt: '2026-02-08T10:00:00.000Z',
+      milestones: [],
+    },
+  ],
+};
+
 function getInitials(name: string, email: string): string {
   const source = name.trim() || email.trim();
   const parts = source.split(/\s+/).filter(Boolean);
@@ -136,8 +236,8 @@ function formatContractStatusLabel(status: string): string {
 
 export function Portal({ onNavigate }: PortalProps) {
   const {
-    firebaseUser,
-    member,
+    firebaseUser: realFirebaseUser,
+    member: realMember,
     loading,
     unregisteredEmail,
     authError,
@@ -147,6 +247,20 @@ export function Portal({ onNavigate }: PortalProps) {
     authFetch,
   } = useAuth();
   const { showToast } = useToast();
+
+  // Sesión de prueba (solo desarrollo). Reemplaza member/firebaseUser localmente.
+  const [devPreview, setDevPreview] = useState(false);
+  const member = devPreview ? DEV_PREVIEW_MEMBER : realMember;
+  const firebaseUser = devPreview
+    ? ({ photoURL: null } as unknown as NonNullable<typeof realFirebaseUser>)
+    : realFirebaseUser;
+  const handleLogout = () => {
+    if (devPreview) {
+      setDevPreview(false);
+      return;
+    }
+    handleLogout();
+  };
 
   const [dashboard, setDashboard] = useState<DashboardPayload | null>(null);
   const [dashLoading, setDashLoading] = useState(false);
@@ -204,6 +318,17 @@ export function Portal({ onNavigate }: PortalProps) {
 
   const loadDashboard = useCallback(async () => {
     if (!member) return;
+    if (devPreview) {
+      setDashboard(DEV_PREVIEW_DASHBOARD);
+      setSignedByName((prev) => prev || DEV_PREVIEW_MEMBER.fullName);
+      setProfileForm({
+        fullName: DEV_PREVIEW_MEMBER.fullName,
+        companyName: DEV_PREVIEW_MEMBER.companyName,
+        documentId: DEV_PREVIEW_MEMBER.documentId,
+        phone: DEV_PREVIEW_MEMBER.phone,
+      });
+      return;
+    }
     setDashLoading(true);
     try {
       const res = await authFetch('/api/portal/dashboard');
@@ -225,12 +350,12 @@ export function Portal({ onNavigate }: PortalProps) {
         message:
           error instanceof Error
             ? error.message
-            : 'No fue posible cargar tu panel SIP.',
+            : 'No fue posible cargar tu panel SIA.',
       });
     } finally {
       setDashLoading(false);
     }
-  }, [authFetch, member]);
+  }, [authFetch, member, devPreview]);
 
   useEffect(() => {
     setAvatarBroken(false);
@@ -341,7 +466,7 @@ export function Portal({ onNavigate }: PortalProps) {
       setFeedback({
         type: 'success',
         message:
-          'Contrato firmado digitalmente. Tu membresía SIP ya se encuentra activa.',
+          'Contrato firmado digitalmente. Tu membresía SIA ya se encuentra activa.',
       });
       await refreshProfile();
       await loadDashboard();
@@ -376,7 +501,7 @@ export function Portal({ onNavigate }: PortalProps) {
       setFeedback({
         type: 'success',
         message:
-          'Solicitud registrada. Nuestro equipo activará este beneficio en tu plan SIP.',
+          'Solicitud registrada. Nuestro equipo activará este beneficio en tu plan SIA.',
       });
       await loadDashboard();
     } catch (error) {
@@ -445,7 +570,7 @@ export function Portal({ onNavigate }: PortalProps) {
       setActiveSection('plan');
       setFeedback({
         type: 'success',
-        message: `Generamos el otrosí virtual (${payload.contract.folio}) para escalar a ${SIP_TIERS[targetTier].name}. Fírmalo aquí en Mi Plan para activarlo.`,
+        message: `Generamos el otrosí virtual (${payload.contract.folio}) para escalar a ${SIA_TIERS[targetTier].name}. Fírmalo aquí en Mi Plan para activarlo.`,
       });
       await loadDashboard();
     } catch (error) {
@@ -476,7 +601,7 @@ export function Portal({ onNavigate }: PortalProps) {
             <ShieldCheck className="w-6 h-6 text-[#FF2FA8]" />
           </span>
           <h1 className="text-[28px] md:text-[36px] font-bold tracking-[-0.03em] text-[#0B0B0D] mb-4">
-            Cuenta aún no habilitada en SIP
+            Cuenta aún no habilitada en SIA
           </h1>
           <p className="text-[16px] leading-relaxed text-[#424245] mb-3">
             El correo{' '}
@@ -485,7 +610,7 @@ export function Portal({ onNavigate }: PortalProps) {
           </p>
           <p className="text-[15px] leading-relaxed text-[#6E6E73] mb-8">
             En PRISMA habilitamos cada cuenta personalmente al momento de iniciar
-            tu vinculación SIP y emitir tu contrato virtual.
+            tu vinculación SIA y emitir tu contrato virtual.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -494,11 +619,11 @@ export function Portal({ onNavigate }: PortalProps) {
               onClick={() => onNavigate('contacto')}
               className="h-12 px-7 rounded-full brand-gradient text-[#0B0B0D] font-bold text-[15px] cursor-pointer whitespace-nowrap"
             >
-              Solicitar vinculación SIP
+              Solicitar vinculación SIA
             </button>
             <button
               type="button"
-              onClick={() => void logout()}
+              onClick={() => handleLogout()}
               className="h-12 px-6 rounded-full bg-white border border-[#E8E8ED] text-[#0B0B0D] font-semibold text-[14px] cursor-pointer whitespace-nowrap"
             >
               Cambiar de cuenta
@@ -516,7 +641,7 @@ export function Portal({ onNavigate }: PortalProps) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
             <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#FF2FA8] block mb-4">
-              Portal de Asociados · SIP
+              Portal de Asociados · SIA
             </span>
             <h1 className="text-[40px] md:text-[58px] font-bold tracking-[-0.04em] leading-[1.02] text-[#0B0B0D] mb-5 text-balance">
               Tu plan, tu contrato y tus proyectos en un solo lugar
@@ -538,7 +663,7 @@ export function Portal({ onNavigate }: PortalProps) {
               </div>
               <div className="rounded-2xl bg-[#F5F5F7] p-4 border border-[#E8E8ED]">
                 <p className="text-[14px] font-bold text-[#0B0B0D] mb-1">
-                  Beneficios y proyectos SIP
+                  Beneficios y proyectos SIA
                 </p>
                 <p className="text-[13px] text-[#6E6E73]">
                   Claridad total de tu nivel Essential, Plus o Premium en vivo.
@@ -549,7 +674,7 @@ export function Portal({ onNavigate }: PortalProps) {
 
           <div className="rounded-[32px] bg-white border border-[#E8E8ED] p-8 md:p-11 shadow-[0_24px_64px_-24px_rgba(11,11,13,0.12)]">
             <h2 className="text-[24px] font-bold tracking-[-0.02em] text-[#0B0B0D] mb-2">
-              Iniciar sesión en Portal SIP
+              Iniciar sesión en Portal SIA
             </h2>
             <p className="text-[14px] text-[#6E6E73] mb-7">
               Acceso protegido con verificación de identidad Google para cuentas
@@ -562,16 +687,27 @@ export function Portal({ onNavigate }: PortalProps) {
               </div>
             )}
 
+            {/* Login con Google desactivado temporalmente (modo visualización). Reactivar onClick={() => void signInWithGoogle()} al retomar el acceso. */}
             <button
               type="button"
-              onClick={() => void signInWithGoogle()}
-              className="w-full h-14 px-6 rounded-full bg-[#0B0B0D] hover:bg-[#1E1E24] text-white font-semibold text-[15px] flex items-center justify-center gap-3 cursor-pointer transition-colors"
+              disabled
+              aria-disabled="true"
+              className="w-full h-14 px-6 rounded-full bg-[#0B0B0D] text-white font-semibold text-[15px] flex items-center justify-center gap-3 opacity-40 cursor-not-allowed"
             >
               <span className="w-6 h-6 rounded-full bg-white text-[#0B0B0D] font-bold text-[13px] flex items-center justify-center">
                 G
               </span>
-              <span>Continuar con Google</span>
+              <span>Acceso con Google deshabilitado temporalmente</span>
             </button>
+            {import.meta.env.DEV && (
+              <button
+                type="button"
+                onClick={() => setDevPreview(true)}
+                className="mt-3 w-full h-12 px-6 rounded-full border border-[#0B0B0D] text-[#0B0B0D] font-semibold text-[14px] cursor-pointer"
+              >
+                Entrar en modo prueba (solo desarrollo)
+              </button>
+            )}
 
             <div className="mt-7 pt-6 border-t border-[#E8E8ED] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-[#6E6E73]">
               <span>¿Aún no eres preasociado?</span>
@@ -580,7 +716,7 @@ export function Portal({ onNavigate }: PortalProps) {
                 onClick={() => onNavigate('contacto')}
                 className="font-semibold text-[#0B0B0D] hover:text-[#FF2FA8] inline-flex items-center gap-1 cursor-pointer"
               >
-                Solicitar ingreso al SIP <ArrowRight className="w-3.5 h-3.5" />
+                Solicitar ingreso al SIA <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -608,7 +744,7 @@ export function Portal({ onNavigate }: PortalProps) {
           <AdminPanel
             adminEmail={member.email}
             onSwitchToPortal={() => setViewMode('portal')}
-            onLogout={() => void logout()}
+            onLogout={() => handleLogout()}
           />
         </Suspense>
       </>
@@ -617,7 +753,7 @@ export function Portal({ onNavigate }: PortalProps) {
 
   // 4. Authenticated Member Portal (Spotify-Premium-inspired sidebar + dynamic center)
   const profile = dashboard?.member ?? member;
-  const activeTierMeta = SIP_TIERS[profile.sipTier] ?? SIP_TIERS.plus;
+  const activeTierMeta = SIA_TIERS[profile.sipTier] ?? SIA_TIERS.plus;
   const contractsList = dashboard?.contracts ?? [];
   const benefitsList = dashboard?.benefits ?? [];
   const projectsList = dashboard?.projects ?? [];
@@ -660,7 +796,7 @@ export function Portal({ onNavigate }: PortalProps) {
     {
       id: 'plan',
       label: 'Mi Plan',
-      meta: activeTierMeta.name.replace('SIP ', ''),
+      meta: activeTierMeta.name.replace('SIA ', ''),
       icon: Crown,
     },
     {
@@ -734,7 +870,7 @@ export function Portal({ onNavigate }: PortalProps) {
 
             {/* Active Plan Summary Strip inside Sidebar */}
             <div className="mb-5 pb-5 border-b border-white/10 flex items-center justify-between gap-2 text-[12px]">
-              <span className="text-white/60">Nivel SIP</span>
+              <span className="text-white/60">Nivel SIA</span>
               <span
                 className="font-semibold tracking-tight whitespace-nowrap"
                 style={{ color: activeTierMeta.accentHex }}
@@ -745,7 +881,7 @@ export function Portal({ onNavigate }: PortalProps) {
 
             {/* Primary Portal Navigation: Mi Plan / Mis Proyectos / Mis Beneficios */}
             <nav
-              aria-label="Navegación del portal SIP"
+              aria-label="Navegación del portal SIA"
               className="flex flex-row lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0"
             >
               {navItems.map((item) => {
@@ -793,7 +929,7 @@ export function Portal({ onNavigate }: PortalProps) {
             )}
             <button
               type="button"
-              onClick={() => void logout()}
+              onClick={() => handleLogout()}
               className="h-10 px-4 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-[13px] font-semibold text-white inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
@@ -808,7 +944,7 @@ export function Portal({ onNavigate }: PortalProps) {
           <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E8E8ED]">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold text-[#6E6E73]">
-                <span>Portal SIP</span>
+                <span>Portal SIA</span>
                 <span aria-hidden="true">/</span>
                 <span>
                   {activeSection === 'plan'
@@ -826,8 +962,8 @@ export function Portal({ onNavigate }: PortalProps) {
                 {activeSection === 'plan'
                   ? `Hola, ${profile.fullName.split(' ')[0]}`
                   : activeSection === 'proyectos'
-                    ? 'Mis Proyectos SIP'
-                    : 'Mis Beneficios SIP'}
+                    ? 'Mis Proyectos SIA'
+                    : 'Mis Beneficios SIA'}
                 <span className="text-[#FF2FA8]">.</span>
               </h1>
             </div>
@@ -896,7 +1032,7 @@ export function Portal({ onNavigate }: PortalProps) {
           ) : (
             <>
               {/* ============================================================ */}
-              {/* VIEW 1: MI PLAN (Onboarding guiado o Dashboard SIP)          */}
+              {/* VIEW 1: MI PLAN (Onboarding guiado o Dashboard SIA)          */}
               {/* ============================================================ */}
               {activeSection === 'plan' && (
                 <div className="flex flex-col gap-7">
@@ -908,7 +1044,7 @@ export function Portal({ onNavigate }: PortalProps) {
                           <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold text-[#9A3412] mb-1.5">
                             <FileCheck2 className="w-4 h-4" />
                             <span>
-                              Activación inicial SIP · Paso {onboardingStep} de 2
+                              Activación inicial SIA · Paso {onboardingStep} de 2
                             </span>
                           </div>
                           <h2 className="text-[24px] md:text-[30px] font-bold tracking-[-0.02em] text-[#0B0B0D]">
@@ -988,7 +1124,7 @@ export function Portal({ onNavigate }: PortalProps) {
                               <div>
                                 <span className="text-[12px] font-semibold text-[#6E6E73] block">
                                   Titular del contrato ·{' '}
-                                  {SIP_TIERS[pendingContract.sipTier]?.name}
+                                  {SIA_TIERS[pendingContract.sipTier]?.name}
                                 </span>
                                 <h3 className="text-[18px] font-bold text-[#0B0B0D]">
                                   Confirma o completa tus datos antes de firmar
@@ -1170,10 +1306,10 @@ export function Portal({ onNavigate }: PortalProps) {
                                 Resumen de activación
                               </span>
                               <h3 className="text-[20px] font-bold text-[#0B0B0D] mt-1">
-                                {SIP_TIERS[pendingContract.sipTier]?.name}
+                                {SIA_TIERS[pendingContract.sipTier]?.name}
                               </h3>
                               <p className="text-[13px] text-[#6E6E73] mt-1">
-                                {SIP_TIERS[pendingContract.sipTier]?.summary}
+                                {SIA_TIERS[pendingContract.sipTier]?.summary}
                               </p>
                             </div>
 
@@ -1252,7 +1388,7 @@ export function Portal({ onNavigate }: PortalProps) {
                               <span>
                                 He leído las cláusulas del nivel{' '}
                                 <strong>
-                                  {SIP_TIERS[pendingContract.sipTier]?.name}
+                                  {SIA_TIERS[pendingContract.sipTier]?.name}
                                 </strong>{' '}
                                 y acepto vincularme digitalmente bajo estos
                                 términos.
@@ -1308,7 +1444,7 @@ export function Portal({ onNavigate }: PortalProps) {
                           <span>Otrosí de ascenso pendiente de firma</span>
                         </div>
                         <p className="text-[16px] font-bold text-[#0B0B0D]">
-                          Escalar a {SIP_TIERS[pendingContract.sipTier]?.name} ·{' '}
+                          Escalar a {SIA_TIERS[pendingContract.sipTier]?.name} ·{' '}
                           <span className="font-mono text-[14px] text-[#6E6E73]">
                             {pendingContract.folio}
                           </span>
@@ -1430,7 +1566,7 @@ export function Portal({ onNavigate }: PortalProps) {
                             <ArrowUpRight className="w-4 h-4" />
                             {upgradingTier
                               ? 'Generando otrosí...'
-                              : `Escalar a ${SIP_TIERS[nextUpgradeTier].name}`}
+                              : `Escalar a ${SIA_TIERS[nextUpgradeTier].name}`}
                           </button>
                         )}
                       </div>
@@ -1785,7 +1921,7 @@ export function Portal({ onNavigate }: PortalProps) {
                                     </span>
                                     <span aria-hidden="true">·</span>
                                     <span>
-                                      {SIP_TIERS[contract.sipTier]?.name ??
+                                      {SIA_TIERS[contract.sipTier]?.name ??
                                         contract.sipTier}
                                     </span>
                                   </div>
@@ -1975,7 +2111,7 @@ export function Portal({ onNavigate }: PortalProps) {
                         onClick={() => setShowRequestProject(true)}
                         className="h-11 px-6 rounded-full bg-[#0B0B0D] text-white text-[14px] font-semibold cursor-pointer"
                       >
-                        Iniciar primer proyecto SIP
+                        Iniciar primer proyecto SIA
                       </button>
                     </div>
                   ) : filteredProjects.length === 0 ? (
@@ -2065,8 +2201,8 @@ export function Portal({ onNavigate }: PortalProps) {
                           <div className="mt-6 pt-4 border-t border-[#F0F0F4] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#6E6E73]">
                             <span>
                               {proj.sipBenefitApplied
-                                ? `Beneficio SIP: ${proj.sipBenefitApplied}`
-                                : 'Seguimiento en portal SIP'}
+                                ? `Beneficio SIA: ${proj.sipBenefitApplied}`
+                                : 'Seguimiento en portal SIA'}
                             </span>
                             <span className="tabular-nums">
                               Actualizado el{' '}
@@ -2202,7 +2338,7 @@ export function Portal({ onNavigate }: PortalProps) {
                                 ) : (
                                   <span className="inline-flex items-center gap-1 font-semibold text-[#6E6E73] whitespace-nowrap">
                                     <Lock className="w-3 h-3" />
-                                    {SIP_TIERS[benefit.minTier]?.name}
+                                    {SIA_TIERS[benefit.minTier]?.name}
                                   </span>
                                 )}
                               </div>
@@ -2257,7 +2393,7 @@ export function Portal({ onNavigate }: PortalProps) {
                                 >
                                   <ArrowUpRight className="w-3.5 h-3.5 text-[#FF2FA8]" />
                                   Desbloquear con{' '}
-                                  {SIP_TIERS[benefit.minTier]?.name}
+                                  {SIA_TIERS[benefit.minTier]?.name}
                                 </button>
                               ) : (
                                 <span className="text-[12px] font-medium text-[#6E6E73]">
@@ -2277,7 +2413,7 @@ export function Portal({ onNavigate }: PortalProps) {
         </div>
       </div>
 
-      {/* Modal contextual para solicitar beneficio SIP */}
+      {/* Modal contextual para solicitar beneficio SIA */}
       {activeBenefitModal && (
         <div
           role="dialog"
@@ -2361,7 +2497,7 @@ export function Portal({ onNavigate }: PortalProps) {
                   id="modal-firma-titulo"
                   className="text-[22px] md:text-[26px] font-bold tracking-tight text-[#0B0B0D]"
                 >
-                  {SIP_TIERS[pendingContract.sipTier]?.name} ·{' '}
+                  {SIA_TIERS[pendingContract.sipTier]?.name} ·{' '}
                   <span className="font-mono text-[17px] text-[#6E6E73] tabular-nums">
                     {pendingContract.folio}
                   </span>
@@ -2449,7 +2585,7 @@ export function Portal({ onNavigate }: PortalProps) {
                   />
                   <span>
                     He leído las cláusulas de{' '}
-                    <strong>{SIP_TIERS[pendingContract.sipTier]?.name}</strong> y
+                    <strong>{SIA_TIERS[pendingContract.sipTier]?.name}</strong> y
                     confirmo la firma digital de este documento.
                   </span>
                 </label>

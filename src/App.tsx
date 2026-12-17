@@ -10,8 +10,8 @@ import type { SipTierOption } from './pages/Contacto.tsx';
 const Soluciones = lazy(() =>
   import('./pages/Soluciones.tsx').then((m) => ({ default: m.Soluciones }))
 );
-const SIP = lazy(() =>
-  import('./pages/SIP.tsx').then((m) => ({ default: m.SIP }))
+const SIA = lazy(() =>
+  import('./pages/SIA.tsx').then((m) => ({ default: m.SIA }))
 );
 const Proyectos = lazy(() =>
   import('./pages/Proyectos.tsx').then((m) => ({ default: m.Proyectos }))
@@ -112,11 +112,11 @@ export default function App() {
     const titles: Record<PageId, string> = {
       inicio: 'PRISMA · Una idea entra. Un sistema sale.',
       soluciones: 'Soluciones · PRISMA · Cuatro caminos.',
-      sip: 'SIP · Sistema Integral PRISMA.',
+      sip: 'SIA · Sistema Integral del Asociado.',
       proyectos: 'Proyectos · PRISMA · Lo que construimos.',
       nosotros: 'Nosotros · PRISMA · Tecnología sin humo.',
       contacto: 'Contacto · PRISMA · Empezar un proyecto.',
-      portal: 'Portal SIP · PRISMA · Asociados y Contratos.',
+      portal: 'Portal SIA · PRISMA · Asociados y Contratos.',
     };
     document.title =
       titles[currentPage] || 'PRISMA · Tecnología, Automatización y Diseño';
@@ -183,7 +183,7 @@ export default function App() {
                 {currentPage === 'soluciones' && (
                   <Soluciones onNavigate={handleNavigate} />
                 )}
-                {currentPage === 'sip' && <SIP onNavigate={handleNavigate} />}
+                {currentPage === 'sip' && <SIA onNavigate={handleNavigate} />}
                 {currentPage === 'proyectos' && (
                   <Proyectos onNavigate={handleNavigate} />
                 )}

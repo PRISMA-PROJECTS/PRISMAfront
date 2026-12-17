@@ -262,7 +262,7 @@ async function startServer() {
         if (req.member!.role === 'preasociado') {
           res.status(403).json({
             message:
-              'Firma primero tu contrato virtual para activar el acceso a beneficios SIP.',
+              'Firma primero tu contrato virtual para activar el acceso a beneficios SIA.',
           });
           return;
         }
@@ -293,7 +293,7 @@ async function startServer() {
           if (result.error === 'tier_locked') {
             res.status(403).json({
               message:
-                'Este beneficio corresponde a un nivel SIP superior al tuyo.',
+                'Este beneficio corresponde a un nivel SIA superior al tuyo.',
             });
             return;
           }
@@ -363,7 +363,7 @@ async function startServer() {
           sipBenefitApplied:
             typeof sipBenefitApplied === 'string'
               ? sipBenefitApplied.slice(0, 120)
-              : 'Beneficio de asociado SIP',
+              : 'Beneficio de asociado SIA',
           milestoneTitles: sanitizedMilestones,
         });
 
@@ -389,7 +389,7 @@ async function startServer() {
 
         const { targetTier } = req.body ?? {};
         if (typeof targetTier !== 'string' || !VALID_TIERS.has(targetTier as SipTier)) {
-          res.status(400).json({ message: 'Nivel SIP destino inválido.' });
+          res.status(400).json({ message: 'Nivel SIA destino inválido.' });
           return;
         }
 
@@ -575,7 +575,7 @@ async function startServer() {
         }
 
         if (sipTier !== undefined && !VALID_TIERS.has(sipTier)) {
-          res.status(400).json({ message: 'Nivel SIP inválido.' });
+          res.status(400).json({ message: 'Nivel SIA inválido.' });
           return;
         }
 
@@ -617,7 +617,7 @@ async function startServer() {
         }
 
         if (!VALID_TIERS.has(sipTier)) {
-          res.status(400).json({ message: 'Nivel SIP inválido para el contrato.' });
+          res.status(400).json({ message: 'Nivel SIA inválido para el contrato.' });
           return;
         }
 

@@ -89,7 +89,7 @@ export function Nosotros({ onNavigate }: NosotrosProps) {
       num: '05',
       pregunta: '¿Qué ocurre después de entregar la solución?',
       respuesta:
-        'Capacitamos a tu equipo para que opere con autonomía y mantenemos canales de soporte y mejora continua. Además, si buscas acompañamiento periódico o evolución constante, puedes apoyarte en nuestro programa de membresías SIP.',
+        'Capacitamos a tu equipo para que opere con autonomía y mantenemos canales de soporte y mejora continua. Además, si buscas acompañamiento periódico o evolución constante, puedes apoyarte en nuestro programa de membresías SIA.',
       initialOpen: false,
     },
     {

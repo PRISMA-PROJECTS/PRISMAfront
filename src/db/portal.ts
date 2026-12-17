@@ -11,9 +11,9 @@ import {
 } from './schema.ts';
 import {
   generateContractTermsSnapshot,
-  INITIAL_SIP_BENEFITS,
+  INITIAL_SIA_BENEFITS,
   isTierEligible,
-  SIP_TIERS,
+  SIA_TIERS,
   type ContractStatus,
   type MemberRole,
   type ProjectStage,
@@ -34,14 +34,14 @@ export function getConfiguredAdminEmails(): Set<string> {
 function buildFolio(): string {
   const year = new Date().getFullYear();
   const suffix = Math.random().toString(36).slice(2, 8).toUpperCase();
-  return `SIP-${year}-${suffix}`;
+  return `SIA-${year}-${suffix}`;
 }
 
 export async function ensureInitialSeed(): Promise<void> {
   if (!seedPromise) {
     seedPromise = (async () => {
       try {
-        for (const item of INITIAL_SIP_BENEFITS) {
+        for (const item of INITIAL_SIA_BENEFITS) {
           await db
             .insert(sipBenefits)
             .values(item)
@@ -63,7 +63,7 @@ export async function ensureInitialSeed(): Promise<void> {
         }
       } catch (error) {
         seedPromise = null;
-        console.error('Error seeding initial SIP portal data:', error);
+        console.error('Error seeding initial SIA portal data:', error);
         throw new Error('No fue posible inicializar el catálogo del portal.', {
           cause: error,
         });
@@ -203,7 +203,7 @@ export async function getMemberDashboard(memberId: number) {
     };
   } catch (error) {
     console.error('Error loading member dashboard:', error);
-    throw new Error('No fue posible cargar el panel de membresía SIP.', {
+    throw new Error('No fue posible cargar el panel de membresía SIA.', {
       cause: error,
     });
   }
@@ -321,7 +321,7 @@ export async function redeemSipBenefit(params: {
 
     return { redemption: created };
   } catch (error) {
-    console.error('Error requesting SIP benefit redemption:', error);
+    console.error('Error requesting SIA benefit redemption:', error);
     throw new Error('No fue posible registrar la solicitud del beneficio.', {
       cause: error,
     });
@@ -360,7 +360,7 @@ export async function requestMemberProject(params: {
         customMilestones.length > 0
           ? customMilestones
           : [
-              'Kickoff técnico y definición de alcance SIP',
+              'Kickoff técnico y definición de alcance SIA',
               'Propuesta de arquitectura y diseño de interfaz',
               'Construcción, pruebas y despliegue a producción',
             ];
@@ -399,7 +399,7 @@ export async function createUpgradeContractForMember(params: {
       }
 
       const currentTier = (member.sipTier as SipTier) || 'essential';
-      if (SIP_TIERS[params.targetTier].rank <= SIP_TIERS[currentTier].rank) {
+      if (SIA_TIERS[params.targetTier].rank <= SIA_TIERS[currentTier].rank) {
         return { error: 'invalid_tier' as const };
       }
 
@@ -439,7 +439,7 @@ export async function createUpgradeContractForMember(params: {
     });
   } catch (error) {
     console.error('Error creating tier upgrade contract:', error);
-    throw new Error('No fue posible generar el contrato de ascenso SIP.', {
+    throw new Error('No fue posible generar el contrato de ascenso SIA.', {
       cause: error,
     });
   }
