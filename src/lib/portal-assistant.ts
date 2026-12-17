@@ -1,7 +1,7 @@
 import { getMemberDashboard } from '../db/portal.ts';
 import {
   formatProjectStageLabel,
-  SIP_TIERS,
+  SIA_TIERS,
   type SipTier,
 } from './sip-catalog.ts';
 
@@ -40,7 +40,7 @@ export async function askPortalProjectAssistant(params: {
 
   const { member, projects, contracts, benefits } = dashboard;
   const tier = (member.sipTier as SipTier) || 'essential';
-  const tierMeta = SIP_TIERS[tier] ?? SIP_TIERS.essential;
+  const tierMeta = SIA_TIERS[tier] ?? SIA_TIERS.essential;
   const slaText = SLA_BY_TIER[tier] ?? SLA_BY_TIER.essential;
   const q = normalizeText(params.question);
 
@@ -55,18 +55,18 @@ export async function askPortalProjectAssistant(params: {
     return `Con tu plan ${tierMeta.name}, tu tiempo de respuesta SLA garantizado es de ${slaText}. Si necesitas atención prioritaria o un ajuste puntual fuera del alcance actual, puedes activar un beneficio en "Mis Beneficios" o escribir a contacto@prisma.co / WhatsApp +57 320 287 5610.`;
   }
 
-  // 2. Preguntas sobre etapas del flujo SIP
+  // 2. Preguntas sobre etapas del flujo SIA
   if (/(etapa|flujo|proceso|fase|entrega|como funciona)/.test(q)) {
-    return 'Todo proyecto SIP avanza en 4 etapas: Descubrimiento → Diseño → Construcción → Entrega. Cada hito que completamos actualiza automáticamente el porcentaje de avance en tu pestaña "Mis Proyectos".';
+    return 'Todo proyecto SIA avanza en 4 etapas: Descubrimiento → Diseño → Construcción → Entrega. Cada hito que completamos actualiza automáticamente el porcentaje de avance en tu pestaña "Mis Proyectos".';
   }
 
   // 3. Preguntas sobre contratos, firma o PDF
   if (/(contrato|folio|firma|firmar|pdf|otrosi|documento)/.test(q)) {
     if (pendingContract) {
-      return `Tienes el documento ${pendingContract.folio} (${SIP_TIERS[pendingContract.sipTier as SipTier]?.name ?? pendingContract.sipTier}) pendiente de firma en "Mi Plan". Desde allí puedes revisar sus cláusulas, firmar digitalmente en pantalla y descargar el borrador o contrato oficial en PDF.`;
+      return `Tienes el documento ${pendingContract.folio} (${SIA_TIERS[pendingContract.sipTier as SipTier]?.name ?? pendingContract.sipTier}) pendiente de firma en "Mi Plan". Desde allí puedes revisar sus cláusulas, firmar digitalmente en pantalla y descargar el borrador o contrato oficial en PDF.`;
     }
     if (signedContract) {
-      return `Tu contrato vigente es el folio ${signedContract.folio} (${SIP_TIERS[signedContract.sipTier as SipTier]?.name ?? signedContract.sipTier}). Puedes consultar sus cláusulas y descargarlo en PDF en cualquier momento desde "Mi Plan → Acceso a contratos virtuales".`;
+      return `Tu contrato vigente es el folio ${signedContract.folio} (${SIA_TIERS[signedContract.sipTier as SipTier]?.name ?? signedContract.sipTier}). Puedes consultar sus cláusulas y descargarlo en PDF en cualquier momento desde "Mi Plan → Acceso a contratos virtuales".`;
     }
     return 'Todos tus contratos virtuales y folios quedan disponibles en "Mi Plan → Acceso a contratos virtuales" con vista de cláusulas y descarga directa en PDF.';
   }
@@ -79,7 +79,7 @@ export async function askPortalProjectAssistant(params: {
 
   // 5. Preguntas sobre cómo solicitar proyecto o ajustes de alcance
   if (/(solicitar|nuevo|iniciar|ajuste|cambio|alcance|soporte|ayuda|contacto)/.test(q)) {
-    return 'Para lanzar un nuevo proyecto ve a "Mis Proyectos" y pulsa "Solicitar proyecto" (puedes elegir solución, beneficio SIP e hitos iniciales). Para cambios de alcance en un proyecto en curso, solicita una revisión desde "Mis Beneficios" o contáctanos por WhatsApp al +57 320 287 5610.';
+    return 'Para lanzar un nuevo proyecto ve a "Mis Proyectos" y pulsa "Solicitar proyecto" (puedes elegir solución, beneficio SIA e hitos iniciales). Para cambios de alcance en un proyecto en curso, solicita una revisión desde "Mis Beneficios" o contáctanos por WhatsApp al +57 320 287 5610.';
   }
 
   // 6. Estado real de proyectos e hitos (default informativo si pregunta por proyectos o estado general)

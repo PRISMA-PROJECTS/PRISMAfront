@@ -7,7 +7,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { SIP_TIERS, type SipTier } from '../../lib/sip-catalog.ts';
+import { SIA_TIERS, type SipTier } from '../../lib/sip-catalog.ts';
 
 interface ChatMessage {
   id: string;
@@ -26,7 +26,7 @@ const FAQ_QUICK_QUESTIONS = [
   '¿Cómo van mis proyectos e hitos activos?',
   '¿Cuál es mi tiempo de respuesta SLA en este plan?',
   '¿Cómo funcionan las etapas hasta la entrega?',
-  '¿Cómo solicito ajustes o un nuevo proyecto SIP?',
+  '¿Cómo solicito ajustes o un nuevo proyecto SIA?',
 ];
 
 export function PortalFaqChatWidget({
@@ -36,7 +36,7 @@ export function PortalFaqChatWidget({
   authFetch,
 }: PortalFaqChatWidgetProps) {
   const shouldReduceMotion = useReducedMotion();
-  const tierMeta = SIP_TIERS[sipTier] ?? SIP_TIERS.plus;
+  const tierMeta = SIA_TIERS[sipTier] ?? SIA_TIERS.plus;
 
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -133,7 +133,7 @@ export function PortalFaqChatWidget({
         {isOpen && (
           <motion.section
             role="dialog"
-            aria-label="Asistente de dudas frecuentes sobre proyectos SIP"
+            aria-label="Asistente de dudas frecuentes sobre proyectos SIA"
             initial={
               shouldReduceMotion
                 ? { opacity: 1 }
@@ -156,7 +156,7 @@ export function PortalFaqChatWidget({
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-[14px] font-bold">
                   <Sparkles className="w-4 h-4 text-[#FF2FA8] shrink-0" />
-                  <span className="truncate">Asistente de Proyectos SIP</span>
+                  <span className="truncate">Asistente de Proyectos SIA</span>
                 </div>
                 <p className="text-[12px] text-white/65 truncate mt-0.5 tabular-nums">
                   {activeProjectsCount}{' '}
@@ -203,7 +203,7 @@ export function PortalFaqChatWidget({
                     </p>
                     <p className="text-[13px] leading-relaxed text-[#424245]">
                       Resuelvo tus dudas sobre el avance, hitos, etapas y
-                      tiempos de respuesta de tus proyectos en el portal SIP.
+                      tiempos de respuesta de tus proyectos en el portal SIA.
                     </p>
                   </div>
 
@@ -250,7 +250,7 @@ export function PortalFaqChatWidget({
                   {sending && (
                     <div className="flex justify-start">
                       <div className="px-4 py-2.5 rounded-2xl rounded-bl-sm bg-[#F5F5F7] border border-[#E8E8ED] text-[13px] text-[#6E6E73]">
-                        Revisando tus proyectos SIP...
+                        Revisando tus proyectos SIA...
                       </div>
                     </div>
                   )}

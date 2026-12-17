@@ -25,7 +25,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   const navLinks = [
     { id: 'inicio', label: 'Inicio' },
     { id: 'soluciones', label: 'Soluciones' },
-    { id: 'sip', label: 'SIP' },
+    { id: 'sip', label: 'SIA' },
     { id: 'proyectos', label: 'Proyectos' },
     { id: 'nosotros', label: 'Nosotros' },
     { id: 'contacto', label: 'Contacto' },
@@ -83,7 +83,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             })}
           </nav>
 
-          {/* Right: Portal SIP + Pink Button "Empezar un proyecto" (44px height) */}
+          {/* Right: Portal SIA + Pink Button "Empezar un proyecto" (44px height) */}
           <div className="hidden md:flex items-center gap-3">
             <button
               type="button"
@@ -94,7 +94,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   : 'bg-[#F5F5F7] text-[#0B0B0D] border-[#E8E8ED] hover:border-[#0B0B0D]/30'
               }`}
             >
-              Portal SIP
+              Portal SIA
             </button>
             <motion.button
               type="button"
@@ -171,7 +171,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 onClick={() => handleLinkClick('portal')}
                 className="w-full h-[50px] rounded-full bg-[#0B0B0D] text-white text-[15px] font-semibold cursor-pointer"
               >
-                Portal SIP
+                Portal SIA
               </button>
               <button
                 type="button"

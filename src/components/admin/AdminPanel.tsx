@@ -19,7 +19,7 @@ import { downloadVirtualContractPdf } from '../../lib/contract-pdf.ts';
 import { useToast } from '../ToastProvider.tsx';
 import {
   formatProjectStageLabel,
-  SIP_TIERS,
+  SIA_TIERS,
   type MemberRole,
   type ProjectStage,
   type RedemptionStatus,
@@ -175,7 +175,7 @@ export function AdminPanel({
   const [projTitle, setProjTitle] = useState('');
   const [projCategory, setProjCategory] = useState('Software a la Medida');
   const [projStage, setProjStage] = useState<ProjectStage>('descubrimiento');
-  const [projBenefit, setProjBenefit] = useState('Tarifa preferencial SIP');
+  const [projBenefit, setProjBenefit] = useState('Tarifa preferencial SIA');
   const [projSummary, setProjSummary] = useState('');
   const [projMilestonesText, setProjMilestonesText] = useState(
     'Kickoff técnico y alcance\nDiseño de interfaz y arquitectura\nDespliegue y entrega final'
@@ -279,7 +279,7 @@ export function AdminPanel({
       }
       setFeedback({
         type: 'success',
-        message: 'Datos y plan SIP actualizados correctamente.',
+        message: 'Datos y plan SIA actualizados correctamente.',
       });
       await loadOverview();
     } catch (err) {
@@ -501,7 +501,7 @@ export function AdminPanel({
     },
     {
       id: 'beneficios',
-      label: 'Beneficios SIP',
+      label: 'Beneficios SIA',
       count: redemptionsList.length,
       icon: Sparkles,
     },
@@ -518,7 +518,7 @@ export function AdminPanel({
                 Administración PRISMA
               </span>
               <h2 className="text-[20px] font-bold tracking-tight text-[#0B0B0D] mt-1">
-                Panel de Control SIP
+                Panel de Control SIA
               </h2>
               <p className="text-[12px] text-[#6E6E73] truncate mt-0.5">
                 {adminEmail}
@@ -585,7 +585,7 @@ export function AdminPanel({
           <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E8E8ED]">
             <div>
               <span className="text-[12px] font-semibold text-[#6E6E73] block">
-                Administración · Sistema Integral PRISMA
+                Administración · Sistema Integral del Asociado
               </span>
               <h1 className="text-[28px] md:text-[34px] font-bold tracking-[-0.03em] text-[#0B0B0D]">
                 {section === 'usuarios'
@@ -594,7 +594,7 @@ export function AdminPanel({
                     ? 'Monitoreo de contratos virtuales'
                     : section === 'proyectos'
                       ? 'Proyectos e hitos de asociados'
-                      : 'Solicitudes de beneficios SIP'}
+                      : 'Solicitudes de beneficios SIA'}
               </h1>
             </div>
 
@@ -612,7 +612,7 @@ export function AdminPanel({
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="rounded-2xl bg-[#F5F5F7] border border-[#E8E8ED] p-5">
               <span className="text-[12px] font-semibold text-[#6E6E73] block">
-                Miembros SIP
+                Miembros SIA
               </span>
               <p className="text-[28px] font-bold tracking-tight text-[#0B0B0D] mt-1 tabular-nums">
                 {nonAdminMembers.length}
@@ -702,7 +702,7 @@ export function AdminPanel({
                   className="h-10 px-5 rounded-full bg-[#FF2FA8] text-[#0B0B0D] text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <UserPlus className="w-4 h-4" />
-                  {showNewMember ? 'Cerrar formulario' : 'Crear usuario SIP'}
+                  {showNewMember ? 'Cerrar formulario' : 'Crear usuario SIA'}
                 </button>
               </div>
 
@@ -790,16 +790,16 @@ export function AdminPanel({
                     </div>
                     <div>
                       <label className="block text-[12px] font-semibold text-[#6E6E73] mb-1.5">
-                        Plan SIP asignado
+                        Plan SIA asignado
                       </label>
                       <select
                         value={newTier}
                         onChange={(e) => setNewTier(e.target.value as SipTier)}
                         className="w-full h-11 px-3 rounded-xl bg-white border border-[#D4D4DB] text-[14px] text-[#0B0B0D]"
                       >
-                        <option value="essential">SIP Essential</option>
-                        <option value="plus">SIP Plus</option>
-                        <option value="premium">SIP Premium</option>
+                        <option value="essential">SIA Essential</option>
+                        <option value="plus">SIA Plus</option>
+                        <option value="premium">SIA Premium</option>
                       </select>
                     </div>
                   </div>
@@ -864,7 +864,7 @@ export function AdminPanel({
                             </span>
                             <span aria-hidden="true">·</span>
                             <span>
-                              {SIP_TIERS[item.sipTier]?.name ?? item.sipTier}
+                              {SIA_TIERS[item.sipTier]?.name ?? item.sipTier}
                             </span>
                             {item.documentId && (
                               <>
@@ -888,7 +888,7 @@ export function AdminPanel({
                         {item.role !== 'admin' && (
                           <div className="flex flex-wrap items-center gap-2.5">
                             <select
-                              aria-label={`Asignar plan SIP a ${item.fullName}`}
+                              aria-label={`Asignar plan SIA a ${item.fullName}`}
                               value={item.sipTier}
                               onChange={(e) =>
                                 void handleUpdateMember(item.id, {
@@ -897,9 +897,9 @@ export function AdminPanel({
                               }
                               className="h-9 px-3 rounded-lg bg-[#F5F5F7] border border-[#E8E8ED] text-[13px] font-medium text-[#0B0B0D]"
                             >
-                              <option value="essential">SIP Essential</option>
-                              <option value="plus">SIP Plus</option>
-                              <option value="premium">SIP Premium</option>
+                              <option value="essential">SIA Essential</option>
+                              <option value="plus">SIA Plus</option>
+                              <option value="premium">SIA Premium</option>
                             </select>
 
                             <select
@@ -1072,7 +1072,7 @@ export function AdminPanel({
                 >
                   <div>
                     <label className="block text-[12px] font-semibold text-[#6E6E73] mb-1.5">
-                      Usuario SIP *
+                      Usuario SIA *
                     </label>
                     <select
                       required
@@ -1104,9 +1104,9 @@ export function AdminPanel({
                       }
                       className="w-full h-11 px-3 rounded-xl bg-white border border-[#D4D4DB] text-[14px]"
                     >
-                      <option value="essential">SIP Essential</option>
-                      <option value="plus">SIP Plus</option>
-                      <option value="premium">SIP Premium</option>
+                      <option value="essential">SIA Essential</option>
+                      <option value="plus">SIA Plus</option>
+                      <option value="premium">SIA Premium</option>
                     </select>
                   </div>
                   <button
@@ -1152,7 +1152,7 @@ export function AdminPanel({
                                 : 'Pendiente de firma'}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span>{SIP_TIERS[contract.sipTier]?.name}</span>
+                          <span>{SIA_TIERS[contract.sipTier]?.name}</span>
                         </div>
 
                         <p className="text-[15px] font-bold text-[#0B0B0D]">
@@ -1310,7 +1310,7 @@ export function AdminPanel({
                   </div>
                   <div className="md:col-span-2">
                     <label className="block text-[12px] font-semibold text-[#6E6E73] mb-1.5">
-                      Beneficio SIP aplicado
+                      Beneficio SIA aplicado
                     </label>
                     <input
                       type="text"

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Calendar, CheckCircle2, Clock, Layers, TrendingUp } from 'lucide-react';
 import {
   formatProjectStageLabel,
-  SIP_TIERS,
+  SIA_TIERS,
   type ProjectStage,
   type SipTier,
 } from '../../lib/sip-catalog.ts';
@@ -146,7 +146,7 @@ export function ProjectPerformanceWidgets({
 }: ProjectPerformanceWidgetsProps) {
   const [dateRange, setDateRange] = useState<PerformanceDateRange>('year');
 
-  const tierMeta = SIP_TIERS[sipTier] ?? SIP_TIERS.plus;
+  const tierMeta = SIA_TIERS[sipTier] ?? SIA_TIERS.plus;
   const sla = TIER_SLA[sipTier] ?? TIER_SLA.plus;
   const activeRangeMeta =
     DATE_RANGE_OPTIONS.find((opt) => opt.id === dateRange) ??
@@ -516,7 +516,7 @@ export function ProjectPerformanceWidgets({
         ) : totalProjects === 0 ? (
           <div className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#F0F0F4]">
             <p className="text-[13px] text-[#6E6E73]">
-              Cuando registres o iniciemos tu primer desarrollo SIP, verás aquí
+              Cuando registres o iniciemos tu primer desarrollo SIA, verás aquí
               la gráfica comparativa de avance, hitos y cadencia de respuesta.
             </p>
             <button

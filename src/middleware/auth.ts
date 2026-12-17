@@ -46,7 +46,7 @@ export async function requireAuth(
   if (!token) {
     res.status(401).json({
       error: 'unauthorized',
-      message: 'Debes iniciar sesión para acceder al Portal SIP.',
+      message: 'Debes iniciar sesión para acceder al Portal SIA.',
     });
     return;
   }
@@ -100,7 +100,7 @@ export async function requireAuth(
         error: 'unregistered_member',
         email: resolvedEmail,
         message:
-          'Este correo aún no tiene una cuenta asignada en PRISMA. Las cuentas se habilitan directamente al iniciar tu vinculación SIP.',
+          'Este correo aún no tiene una cuenta asignada en PRISMA. Las cuentas se habilitan directamente al iniciar tu vinculación SIA.',
       });
       return;
     }

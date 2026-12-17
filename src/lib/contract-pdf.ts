@@ -1,4 +1,4 @@
-import { SIP_TIERS, type SipTier } from './sip-catalog.ts';
+import { SIA_TIERS, type SipTier } from './sip-catalog.ts';
 
 export interface PrintableContractData {
   folio: string;
@@ -29,7 +29,7 @@ export async function downloadVirtualContractPdf(
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 18;
   const maxWidth = pageWidth - margin * 2;
-  const tierMeta = SIP_TIERS[data.sipTier] ?? SIP_TIERS.plus;
+  const tierMeta = SIA_TIERS[data.sipTier] ?? SIA_TIERS.plus;
 
   // Header band
   doc.setFillColor(11, 11, 13);
@@ -47,7 +47,7 @@ export async function downloadVirtualContractPdf(
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(200, 200, 208);
-  doc.text('Sistema Integral PRISMA (SIP) · Contrato Virtual', margin, 22);
+  doc.text('Sistema Integral PRISMA (SIA) · Contrato Virtual', margin, 22);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
@@ -75,7 +75,7 @@ export async function downloadVirtualContractPdf(
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.text('TITULAR / ASOCIADO', margin + 5, y + 7);
-  doc.text('NIVEL SIP', margin + 96, y + 7);
+  doc.text('NIVEL SIA', margin + 96, y + 7);
 
   doc.setTextColor(11, 11, 13);
   doc.setFont('helvetica', 'bold');
@@ -181,5 +181,5 @@ export async function downloadVirtualContractPdf(
     y + 16
   );
 
-  doc.save(`Contrato-SIP-${data.folio}.pdf`);
+  doc.save(`Contrato-SIA-${data.folio}.pdf`);
 }

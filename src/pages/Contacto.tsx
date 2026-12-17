@@ -79,12 +79,12 @@ const SOLUCION_CARDS = [
     ],
   },
   {
-    id: 'Solo membresía SIP',
+    id: 'Solo membresía SIA',
     desc: 'Acompañamiento técnico continuo, asesorías 1 a 1 y tarifas preferenciales.',
     icon: Crown,
     accent: '#0B0B0D',
     prompts: [
-      'Queremos vincular nuestra empresa al SIP para contar con dirección técnica mensual.',
+      'Queremos vincular nuestra empresa al SIA para contar con dirección técnica mensual.',
       'Buscamos diagnóstico inicial y acceso a tarifas preferenciales de desarrollo.',
     ],
   },
@@ -185,21 +185,21 @@ export function Contacto({
     },
     {
       id: 'Essential',
-      label: 'SIP Essential',
+      label: 'SIA Essential',
       color: '#4F7BFF',
       resumen:
         'Vinculación Essential: herramientas base, diagnóstico técnico y descuentos iniciales.',
     },
     {
       id: 'Plus',
-      label: 'SIP Plus',
+      label: 'SIA Plus',
       color: '#9B3CF5',
       resumen:
         'Vinculación Plus: asesorías 1 a 1 periódicas, tarifas preferenciales y prioridad en ejecución.',
     },
     {
       id: 'Premium',
-      label: 'SIP Premium',
+      label: 'SIA Premium',
       color: '#FF2FA8',
       resumen:
         'Vinculación Premium: dirección técnica continua y máxima prioridad en entregas.',
@@ -347,7 +347,7 @@ export function Contacto({
     },
     {
       num: '03',
-      pregunta: '¿Qué ventaja tiene empezar un proyecto con el SIP?',
+      pregunta: '¿Qué ventaja tiene empezar un proyecto con el SIA?',
       respuesta:
         'Accedes a descuentos en servicios, asesorías tecnológicas continuas, herramientas digitales y pruebas anticipadas de nuevas soluciones.',
       initialOpen: false,
@@ -369,7 +369,7 @@ export function Contacto({
     {
       num: '02',
       titulo: 'Hablamos de tu proceso',
-      desc: 'Evaluamos la viabilidad técnica, datos, flujos y el nivel SIP ideal.',
+      desc: 'Evaluamos la viabilidad técnica, datos, flujos y el nivel SIA ideal.',
     },
     {
       num: '03',
@@ -561,7 +561,7 @@ export function Contacto({
 
                     <form onSubmit={handleSubmit} noValidate>
                       <AnimatePresence mode="wait" custom={direction}>
-                        {/* PASO 1: NECESIDAD + MODALIDAD SIP OPCIONAL + CONTEXTO BREVE */}
+                        {/* PASO 1: NECESIDAD + MODALIDAD SIA OPCIONAL + CONTEXTO BREVE */}
                         {step === 1 && (
                           <motion.div
                             key="step-1"
@@ -591,7 +591,7 @@ export function Contacto({
                                         ...prev,
                                         tipoSolucion: card.id,
                                         sipTier:
-                                          card.id === 'Solo membresía SIP' &&
+                                          card.id === 'Solo membresía SIA' &&
                                           prev.sipTier === 'Sin membresía'
                                             ? 'Plus'
                                             : prev.sipTier,
@@ -650,18 +650,18 @@ export function Contacto({
                               })}
                             </div>
 
-                            {/* 2. Modalidad SIP opcional en línea */}
+                            {/* 2. Modalidad SIA opcional en línea */}
                             <div className="flex flex-col gap-2.5 pt-2 border-t border-[#F0F0F4]">
                               <div className="flex items-center justify-between gap-2">
                                 <span className="text-[13px] font-semibold text-[#0B0B0D]">
-                                  Modalidad o plan SIP (opcional)
+                                  Modalidad o plan SIA (opcional)
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => onNavigate?.('sip')}
                                   className="text-[12px] font-semibold text-[#6E6E73] hover:text-[#0B0B0D] underline underline-offset-4 cursor-pointer whitespace-nowrap"
                                 >
-                                  Ver beneficios SIP
+                                  Ver beneficios SIA
                                 </button>
                               </div>
 
@@ -799,7 +799,7 @@ export function Contacto({
                                 <span aria-hidden="true"> · </span>
                                 {formData.sipTier === 'Sin membresía'
                                   ? 'Proyecto puntual'
-                                  : `SIP ${formData.sipTier}`}
+                                  : `SIA ${formData.sipTier}`}
                               </span>
                               <button
                                 type="button"
@@ -997,7 +997,7 @@ export function Contacto({
                         <span>
                           {formData.sipTier === 'Sin membresía'
                             ? 'Proyecto puntual'
-                            : `Membresía SIP ${formData.sipTier}`}
+                            : `Membresía SIA ${formData.sipTier}`}
                         </span>
                       </div>
                       {formData.negocio && (
